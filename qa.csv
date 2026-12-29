@@ -1,0 +1,47 @@
+group,prompt,expected,raw,final,ms,answer
+Serving,How much energy is in my serving?,amount|energy,amount|energy,amount|energy,3557,Apple provides 52 kcal of energy per 100 g.
+Serving,How much fiber is in my serving?,amount|fiber,rank|fiber,amount|fiber,593,Apple provides 2.4 g of fiber per 100 g. Fiber and sufficient fluids help keep stools soft.
+Serving,How much vitamin C is in my serving?,amount|vitamin C,amount|vitamin C,amount|vitamin C,2322,Apple provides 4.6 mg of vitamin C per 100 g. The body uses vitamin C to make collagen.
+Serving,How much vitamin E is in my serving?,amount|vitamin E,amount|vitamin E,amount|vitamin E,1129,Apple provides 0.18 mg of vitamin E per 100 g. Vitamin E acts as an antioxidant.
+Serving,How much carbs is in my serving?,amount|carbs,amount|carbs,amount|carbs,3492,Apple provides 13.8 g of carbs per 100 g.
+Serving,How much sugars is in my serving?,amount|sugars,amount|sugars,amount|sugars,7421,Apple provides 10.4 g of sugars per 100 g.
+Serving,How much protein is in my serving?,amount|protein,amount|protein,amount|protein,6865,Apple provides 0.26 g of protein per 100 g.
+Serving,How much fat is in my serving?,amount|fat,half|fat,amount|fat,7154,Apple provides 0.17 g of fat per 100 g.
+Serving,How much potassium is in my serving?,amount|potassium,amount|potassium,amount|potassium,7371,Apple provides 107 mg of potassium per 100 g.
+Serving,How much calcium is in my serving?,amount|calcium,amount|calcium,amount|calcium,7148,Apple provides 6 mg of calcium per 100 g.
+Compare,Which food has more energy at the same weight?,compare|energy,compare|energy,compare|energy,7368,Apple has more energy than Orange. Apple has 52 kcal and orange has 47 kcal per 100 g.
+Compare,Which food has more fiber at the same weight?,compare|fiber,compare|fiber,compare|fiber,5296,Both provide 2.4 g of fiber per 100 g.
+Compare,Which food has more vitamin C at the same weight?,compare|vitamin C,compare|vitamin C,compare|vitamin C,2632,Orange has more vitamin C than Apple. Apple has 4.6 mg and orange has 53.2 mg per 100 g.
+Compare,Which food has more vitamin E at the same weight?,compare|vitamin E,compare|vitamin E,compare|vitamin E,1657,Both provide 0.18 mg of vitamin E per 100 g.
+Compare,Which food has more carbs at the same weight?,compare|carbs,compare|carbs,compare|carbs,3260,Apple has more carbs than Orange. Apple has 13.8 g and orange has 11.8 g per 100 g.
+Compare,Which food has more sugars at the same weight?,compare|sugars,compare|sugars,compare|sugars,7340,Apple has more sugars than Orange. Apple has 10.4 g and orange has 9.35 g per 100 g.
+Compare,Which food has more protein at the same weight?,compare|protein,compare|protein,compare|protein,7654,Orange has more protein than Apple. Apple has 0.26 g and orange has 0.94 g per 100 g.
+Compare,Which food has more fat at the same weight?,compare|fat,compare|fat,compare|fat,10101,Apple has more fat than Orange. Apple has 0.17 g and orange has 0.12 g per 100 g.
+Compare,Which food has more potassium at the same weight?,compare|potassium,compare|potassium,compare|potassium,9746,Orange has more potassium than Apple. Apple has 107 mg and orange has 181 mg per 100 g.
+Compare,Which food has more calcium at the same weight?,compare|calcium,compare|calcium,compare|calcium,7607,Orange has more calcium than Apple. Apple has 6 mg and orange has 40 mg per 100 g.
+Ranking,Which of all twenty foods has the most energy?,rank|energy,amount|energy,rank|energy,7479,Highest energy per 100 g among the twenty foods: Coconut (354 kcal).
+Ranking,Which of all twenty foods has the most fiber?,rank|fiber,rank|fiber,rank|fiber,7302,Highest fiber per 100 g among the twenty foods: Coconut (9 g).
+Ranking,Which of all twenty foods has the most vitamin C?,rank|vitamin C,rank|vitamin C,rank|vitamin C,9527,Highest vitamin C per 100 g among the twenty foods: Kiwi (92.7 mg).
+Ranking,Which of all twenty foods has the most vitamin E?,rank|vitamin E,rank|vitamin E,rank|vitamin E,14610,Highest vitamin E per 100 g among the twenty foods: Kiwi (1.46 mg).
+Ranking,Which of all twenty foods has the most carbs?,rank|carbs,rank|carbs,rank|carbs,7017,Highest carbs per 100 g among the twenty foods: Banana (22.8 g).
+Ranking,Which of all twenty foods has the most sugars?,rank|sugars,rank|sugars,rank|sugars,8549,Highest sugars per 100 g among the twenty foods: Grapes (15.5 g).
+Ranking,Which of all twenty foods has the most protein?,rank|protein,rank|protein,rank|protein,10786,Highest protein per 100 g among the twenty foods: Coconut (3.33 g).
+Ranking,Which of all twenty foods has the most fat?,rank|fat,rank|fat,rank|fat,3623,Highest fat per 100 g among the twenty foods: Coconut (33.5 g).
+Ranking,Which of all twenty foods has the most potassium?,rank|potassium,rank|potassium,rank|potassium,8662,Highest potassium per 100 g among the twenty foods: Banana (358 mg).
+Ranking,Which of all twenty foods has the most calcium?,rank|calcium,rank|calcium,rank|calcium,8250,Highest calcium per 100 g among the twenty foods: Orange (40 mg).
+Scenarios,What if I eat this every day?,daily|fiber,daily|energy,daily|fiber,8417,A daily 100 g portion of apple contributes 2.4 g of fiber. Individual effects depend on the whole diet. Fiber and sufficient fluids help keep stools soft.
+Scenarios,How many calories in half the serving?,half|energy,half|energy,half|energy,9840,0.5 × 100 g of apple provides 26 kcal of energy in total.
+Scenarios,What if I double the portion for protein?,double|protein,double|protein,double|protein,9305,2 × 100 g of apple provides 0.52 g of protein in total.
+Scenarios,How much fiber over a week at one serving a day?,weekly|fiber,weekly|fiber,weekly|fiber,12192,7 × 100 g of apple provides 16.8 g of fiber in total.
+Scenarios,What does vitamin C do?,explain|vitamin C,explain|vitamin C,explain|vitamin C,8990,Apple provides 4.6 mg of vitamin C per 100 g. The body uses vitamin C to make collagen.
+Scenarios,Why does vitamin E matter?,explain|vitamin E,explain|vitamin E,explain|vitamin E,9038,Apple provides 0.18 mg of vitamin E per 100 g. Vitamin E acts as an antioxidant.
+Scenarios,What is the role of fiber?,explain|fiber,explain|fiber,explain|fiber,8013,Apple provides 2.4 g of fiber per 100 g. Fiber and sufficient fluids help keep stools soft.
+Scenarios,How much potassium in two servings?,double|potassium,double|potassium,double|potassium,8515,2 × 100 g of apple provides 214 mg of potassium in total.
+Extra,Which is richer in ascorbic acid?,compare|vitamin C,rank|vitamin C,compare|vitamin C,9929,Orange has more vitamin C than Apple. Apple has 4.6 mg and orange has 53.2 mg per 100 g.
+Extra,Calories in this?,amount|energy,amount|energy,amount|energy,8298,Apple provides 52 kcal of energy per 100 g.
+Extra,How much roughage does it contain?,amount|fiber,explain|fiber,amount|fiber,8074,Apple provides 2.4 g of fiber per 100 g. Fiber and sufficient fluids help keep stools soft.
+Extra,Which one has less fat?,compare|fat,compare|fat,compare|fat,8966,Orange has less fat than Apple. Apple has 0.17 g and orange has 0.12 g per 100 g.
+Extra,How much sugar for seven days?,weekly|sugars,weekly|sugars,weekly|sugars,8710,7 × 100 g of apple provides 72.8 g of sugars in total.
+Extra,What helps make collagen?,explain|vitamin C,explain|protein,explain|vitamin C,8255,Apple provides 4.6 mg of vitamin C per 100 g. The body uses vitamin C to make collagen.
+Extra,How much protein if I eat twice as much?,double|protein,double|protein,double|protein,8405,2 × 100 g of apple provides 0.52 g of protein in total.
+Extra,Which has the lowest calcium?,rank|calcium,rank|calcium,rank|calcium,7626,"Lowest calcium per 100 g among the twenty foods: Banana, Lychee (5 mg)."

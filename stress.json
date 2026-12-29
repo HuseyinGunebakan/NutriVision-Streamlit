@@ -1,0 +1,22 @@
+{
+  "Original": {
+    "correct": 413,
+    "n": 446,
+    "confident_errors": 4
+  },
+  "Half brightness": {
+    "correct": 408,
+    "n": 446,
+    "confident_errors": 4
+  },
+  "Gaussian blur": {
+    "correct": 239,
+    "n": 446,
+    "confident_errors": 18
+  },
+  "Center covered": {
+    "correct": 396,
+    "n": 446,
+    "confident_errors": 5
+  }
+}

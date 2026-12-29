@@ -1,0 +1,30 @@
+{
+  "supported": {
+    "total": 446,
+    "accepted": 264,
+    "review": 83,
+    "rejected": 182,
+    "correct_label": 263
+  },
+  "other produce": {
+    "total": 370,
+    "accepted": 2,
+    "review": 3,
+    "rejected": 368,
+    "correct_label": 0
+  },
+  "unrelated": {
+    "total": 13,
+    "accepted": 0,
+    "review": 0,
+    "rejected": 13,
+    "correct_label": 0
+  },
+  "demo": {
+    "total": 2,
+    "accepted": 2,
+    "review": 0,
+    "rejected": 0,
+    "correct_label": 2
+  }
+}

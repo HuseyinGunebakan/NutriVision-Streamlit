@@ -120,6 +120,7 @@ async function run(sample, file) {
   }
 }
 function acceptScan(v) {
+    $("send").disabled = false;
     scan = v;
     visible(true);
     $("grams").value = v.scores[0][0] === "Apple" ? 182 : 100;

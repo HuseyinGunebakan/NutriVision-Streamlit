@@ -28,6 +28,40 @@ function view(lab) {
 }
 $("analyze").onclick = () => view(false);
 $("lab").onclick = () => view(true);
+const references = {"Cantaloupe": "Cantaloupe.jpg", "Mango": "Mango.jpg", "Coconut": "Coconut.jpg", "Kiwi": "Kiwi.jpg", "Banana": "Banana.jpg", "Pear": "Pear.jpg", "Watermelon": "Watermelon.jpg", "Lychee": "Lychee.jpg", "Tomato": "Tomato.jpg", "Carrot": "Carrot.png", "Cucumber": "Cucumber.jpg", "Lemon": "Lemon.png", "Pineapple": "Pineapple.jpg", "Cherry": "Cherry.jpg", "Pomegranate": "Pomegranate.jpg", "Apple": "Apple.png", "Grapes": "Grapes.jpg", "Grapefruit": "Grapefruit.jpg", "Orange": "Orange.png", "Strawberry": "Strawberry.jpg"};
+const photoRoot = new URL("photos/", document.currentScript.src);
+const heading = $("frame").previousElementSibling;
+const backToScan = document.createElement("button");
+backToScan.type = "button";
+backToScan.hidden = true;
+backToScan.style.cssText = "width:100%;margin-bottom:10px";
+$("caption").after(backToScan);
+backToScan.onclick = () => {
+  if (!scan || busy) return;
+  $("food").value = scan.scores[0][0];
+  profile();
+};
+function showReference(name) {
+  const manual = Boolean(name);
+  const wasManual = !backToScan.hidden;
+  backToScan.hidden = !manual;
+  $("scores").hidden = manual;
+  $("normal").parentElement.hidden = manual;
+  heading.querySelector("h2").textContent = manual ? "Selected food" : "Image analysis";
+  heading.querySelector("small").textContent = manual ? "Reference photo" : "CLIP + CNN";
+  $("photo").alt = manual ? name + " reference photo" : "Model input crop";
+  if (manual) {
+    set("flag",name);
+    set("alert","");
+    set("caption","Example photo for your selection. No model prediction.");
+    backToScan.textContent = "↩  Back to scan · " + scan.scores[0][0];
+    const url = new URL(references[name],photoRoot).href;
+    if ($("photo").src !== url) $("photo").src = url;
+  } else {
+    set("flag","224 × 224");
+    if (wasManual && scan) imageMode(false);
+  }
+}
 function imageMode(heat) {
   if (!scan) return;
   $("photo").src = heat ? scan.heat : scan.crop;
@@ -125,6 +159,7 @@ function profile() {
   set("answer", "");
   const name = $("food").value,
     g = +$("grams").value;
+  showReference(name === scan.scores[0][0] ? null : name);
   if (!Number.isInteger(g) || g < 1 || g > 1000) {
     set("profile", "Enter a whole number from 1 to 1000.");
     set("table", "");
@@ -431,6 +466,7 @@ function visible(ok, message) {
   for (const id of ["normal", "heat"]) $(id).disabled = !ok;
   if (!ok) {
     scan = null;
+    showReference(null);
     $("photo").removeAttribute("src");
     $("photo").hidden = true;
     set("scores", "");

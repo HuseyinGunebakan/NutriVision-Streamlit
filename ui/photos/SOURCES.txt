@@ -1,0 +1,1 @@
+Reference photos from the training splits of Nattakarn/fruit-and-vegetable-image-recognition and Ve11ichor/fruit30 (Cantaloupe, Cherry, Coconut, Grapefruit, Lychee, Strawberry). These photos illustrate manual selections and are not evaluation results.

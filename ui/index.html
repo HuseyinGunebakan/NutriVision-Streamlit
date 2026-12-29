@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>NutriVision · Produce lab</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="icon" href="./leaf.svg" />
+  <header>
+    <div class="wrap bar">
+      <b class="brand"
+        ><svg width="35" height="35" viewBox="0 0 40 40">
+          <rect width="40" height="40" fill="#134d3d" rx="13" />
+          <path fill="#d5fa79" d="M10 28Q5 10 30 9Q32 31 13 29L25 15Z" />
+        </svg>
+        NutriVision</b
+      >
+      <nav>
+        <button id="analyze" class="active">Analyze</button
+        >
+        <button id="jumpDaily">Daily intake</button>
+        <button id="jumpMeals">Recipes</button>
+        <button id="jumpAsk">Assistant</button>
+        <button id="lab">Experiments</button>
+      </nav>
+      <small class="status">●　Cloud demo · Photos processed on server</small>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="studio">
+      <div class="intro">
+        <div>
+          <label>01　/　FOOD ANALYSIS　·　20 FOODS</label>
+          <h1>What’s in your serving?</h1>
+        </div>
+        <div class="tools"><small id="state">Checking image…</small>
+        <button id="print">Print report ↓</button></div>
+      </div>
+      <div class="layout">
+        <div>
+          <article>
+            <div class="line">
+              <h2>Image analysis</h2>
+              <small>CLIP + CNN</small>
+            </div>
+            <div id="frame">
+              <div id="placeholder" hidden>
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 48 48"
+                  stroke="#69829d"
+                  stroke-width="2"
+                  fill="none"
+                >
+                  <rect x="5" y="6" width="38" height="36" rx="6" />
+                  <circle cx="16" cy="17" r="4" />
+                  <path d="M6 36L19 24L26 30L33 22L42 30" /></svg
+                ><br />Choose a new photo
+              </div>
+              <img id="photo" alt="Model input crop" /><span id="flag"
+                >224 × 224</span
+              >
+            </div>
+            <div class="switch">
+              <button id="normal" class="active">Input crop</button
+              ><button id="heat">Grad-CAM</button>
+            </div>
+            <p class="muted" id="caption">
+              Center crop used by the classifier.
+            </p>
+            <div id="scores"></div>
+            <p id="alert" role="status"></p>
+            <input
+              hidden
+              id="file"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+            /><button id="upload" class="primary full">
+              ↑　Upload a photo
+            </button>
+            <div class="samples">
+              Try a sample <button id="apple">Apple</button
+              ><button id="banana">Banana</button>
+            </div>
+            <details>
+              <summary>Supported foods & limits</summary>
+              <p id="limits"></p>
+              Use a single raw item, 48 px minimum, up to 16 MP and 10 MB. The
+              screen can miss unknown foods and cannot identify varieties.
+              Verify the label before asking.
+            </details>
+          </article>
+        </div>
+        <div id="results" hidden>
+          <article>
+            <div class="line">
+              <h2>Nutrition profile</h2>
+              <a href="#" id="source" target="_blank" rel="noopener"
+                >USDA record ↗</a
+              >
+            </div>
+            <div class="inputs">
+              <div>
+                <label for="food">CONFIRM FOOD</label
+                ><select id="food"></select>
+              </div>
+              <div>
+                <label for="grams">WEIGHT (G)</label
+                ><input
+                  id="grams"
+                  type="number"
+                  min="1"
+                  max="1000"
+                  value="182"
+                />
+              </div>
+              <div>
+                <label for="other">COMPARE WITH</label
+                ><select id="other"></select>
+              </div>
+            </div>
+            <div class="line preset">
+              <span id="serving"></span><button id="standard">100 g</button
+              ><button id="medium">1 medium apple</button>
+            </div>
+            <div id="profile"></div>
+            <details id="more">
+              <summary>Compare all ten nutrients</summary>
+              <div id="table"></div>
+            </details>
+          </article>
+          <article id="assistant">
+            <div class="line">
+              <h2>Ask about your food</h2>
+              <small>Qwen2.5 · 0.5B</small>
+            </div>
+            <p class="muted">
+              Ask in English or select a question. Follow-ups use the last
+              answer.
+            </p>
+            <div id="thread" hidden>
+              <div class="line">
+                <label id="topic"></label
+                ><button id="clearChat">Clear chat</button>
+              </div>
+              <div id="turns"></div>
+              <div id="follow"></div>
+            </div>
+            <div class="question">
+              <textarea
+                id="query"
+                rows="2"
+                maxlength="220"
+                aria-label="Your question"
+                placeholder="Ask about this serving…"
+              ></textarea
+              ><button class="primary" id="send">Ask ↑</button>
+            </div>
+            <div class="line" id="shortcuts">
+              <button>Which has more vitamin C?</button
+              ><button>Suggest a salad</button
+              ><button id="browse">All 42 questions ↗</button>
+            </div>
+            <div id="answer" aria-live="polite"></div>
+
+            <p class="fine">
+              Qwen interprets your question. Python checks the request and
+              calculates the values. Educational use only.
+            </p>
+          </article>
+        </div>
+        <article id="empty">
+          <h2>Analysis paused</h2>
+          <p id="rejection">
+            Preparing the image check. The first run downloads the vision
+            encoder.
+          </p>
+          <button class="primary" id="confirm" hidden>Confirm food</button>
+          <p>Choose a clear photo of one of these foods.</p>
+          <div id="supported"></div>
+        </article>
+      </div>
+      <div id="extras" hidden>
+        <article id="daily">
+          <div class="line">
+            <div>
+              <label>PORTION PLANNER</label>
+              <h2>Daily contribution</h2>
+            </div>
+            <select id="count" aria-label="Servings per day">
+              <option value="1">1 serving / day</option>
+              <option value="2">2 servings / day</option>
+              <option value="3">3 servings / day</option>
+            </select>
+          </div>
+          <div class="planner">
+            <div id="total"></div>
+            <div id="dv"></div>
+          </div>
+          <p class="fine">
+            Scenario only. Percentages use
+            <a
+              href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels"
+              target="_blank"
+              >FDA Daily Values ↗</a
+            >
+            for adults and children aged 4+. These are label references.
+            Personal requirements and blood test changes cannot be inferred.
+          </p>
+        </article>
+        <article id="recipes">
+          <div class="line">
+            <div>
+              <label>RECIPE COLLECTION</label>
+              <h2 id="ideas">Salad ideas</h2>
+            </div>
+            <select id="portions" aria-label="Recipe portions">
+              <option value="1">1 person</option>
+              <option value="2">2 people</option>
+              <option value="4">4 people</option>
+            </select>
+          </div>
+          <p class="muted">
+            Each recipe uses its own ingredient weights. Nutrition estimates are
+            per person.
+          </p>
+          <div id="menu"></div>
+        </article>
+      </div>
+    </section>
+    <section id="experiments" hidden>
+      <div class="intro">
+        <div>
+          <label>02　/　EVALUATION</label>
+          <h1>Where does the model fail?</h1>
+        </div>
+        <button id="export">Download evidence ↓</button>
+      </div>
+      <div class="duo">
+        <article>
+          <h2>Image classification</h2>
+          <p id="split"></p>
+          <div id="metrics"></div>
+          <h3>Training loss</h3>
+          <div id="curve"></div>
+          <p class="fine">
+            Blue · custom CNN, 56 px　　Green · frozen MobileNetV2, 224 px.
+            Resolution and augmentation differ.
+          </p>
+        </article>
+        <article class="wideMatrix">
+          <div class="line">
+            <h2>Confusion matrix</h2>
+            <select id="model">
+              <option>MobileNetV2</option>
+              <option>TinyCNN</option>
+            </select>
+          </div>
+          <p>Rows are true labels. Columns are predictions.</p>
+          <div id="matrix"></div>
+          <p class="fine" id="cell">
+            Choose a cell to inspect a prediction count.
+          </p>
+        </article>
+        <article>
+          <h2>Stress tests</h2>
+          <p>Same held-out crops, one change at a time.</p>
+          <div id="stress"></div>
+          <p class="fine">
+            A confident error is a wrong label with a softmax score of at least
+            90%. The center mask covers 25% of the crop.
+          </p>
+        </article>
+        <article>
+          <h2>Question interpretation</h2>
+          <p>Exact match on operation and nutrient.</p>
+          <div id="qa"></div>
+          <p class="fine">
+            Development checks with apple and orange, 100 g each. This measures
+            routing, not clinical validity or open-ended conversation.
+          </p>
+        </article>
+      </div>
+      <article>
+        <h2>Image screening audit</h2>
+        <div id="screenTable"></div>
+        <p class="fine">
+          Manual reviews count as withheld. Two example photos are listed separately. Unrelated examples are a small
+          sanity check. Accepted images must pass the CLIP and MobileNet checks.
+        </p>
+      </article>
+      <article>
+        <h2>Language model audit</h2>
+        <p>
+          Compare the raw Qwen plan with the checked plan. Incorrect routes are
+          highlighted.
+        </p>
+        <div id="audit"></div>
+      </article>
+    </section>
+    <footer>
+      NutriVision 3.2　/　Deep Learning project 45　·　Hüseyin Mert
+      Günebakan
+      <a href="https://fdc.nal.usda.gov/" target="_blank">FoodData Central ↗</a>
+    </footer>
+  </main>
+  <dialog id="library">
+    <div class="line">
+      <h2>Question library</h2>
+      <button id="close">Close ×</button>
+    </div>
+    <p>Select a prompt, then edit it or press Ask.</p>
+    <input
+      id="search"
+      placeholder="Search 42 questions"
+      aria-label="Search suggestions"
+    />
+    <div id="groups"></div>
+    <div id="items"></div>
+  </dialog>
+  <script src="./bridge.js"></script>
+  <script src="./app.js"></script>
+</html>
